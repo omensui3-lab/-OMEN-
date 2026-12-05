@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#00e5ff" />
+  <title>『OMEN』亗</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #05070d;
+      color: #eef7ff;
+    }
+    header {
+      padding: 18px;
+      background: linear-gradient(135deg, #07111f, #0b1f2f);
+      border-bottom: 1px solid #12324a;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+      color: #00e5ff;
+      font-size: 24px;
+    }
+    button {
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      background: #00e5ff;
+      color: #001018;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    main {
+      padding: 18px;
+    }
+    .hero, .card {
+      background: #0b1420;
+      border: 1px solid #15324a;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 24px #0007;
+    }
+    .warn {
+      background: #2a1600;
+      border: 1px solid #8a5a00;
+      color: #ffd38a;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #23455f;
+      background: #08111c;
+      color: white;
+      margin-bottom: 14px;
+      outline: none;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media(min-width: 700px) {
+      .grid { grid-template-columns: 1fr 1fr; }
+    }
+    .tool {
+      background: #091522;
+      border: 1px solid #14324b;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .tool h3 {
+      margin: 0 0 8px;
+      color: #7ff7ff;
+    }
+    .tag {
+      display: inline-block;
+      background: #102d43;
+      color: #8be9ff;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      margin-left: 4px;
+    }
+    .muted { color: #a7bed0; }
+    .lesson {
+      border-right: 3px solid #00e5ff;
+      padding-right: 10px;
+      margin-bottom: 10px;
+    }
+    .footer {
+      text-align: center;
+      color: #7f96aa;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>『OMEN』亗</h1>
+    <button id="installBtn" style="display:none">ثبّت التطبيق</button>
+  </div>
+  <p class="muted">منصة تعليمية للأمن السيبراني لطلاب الجامعة</p>
+</header>
+
+<main>
+  <section class="hero">
+    <h2>مرحبًا بك في OMEN</h2>
+    <p>تعلم الأمن السيبراني عبر دروس، أدوات، مختبرات آمنة، واختبارات قصيرة.</p>
+  </section>
+
+  <div class="warn">
+    <b>تنبيه قانوني:</b><br>
+    استخدم كل الأدوات والمختبرات فقط على أجهزتك، أنظمتك الافتراضية، أو بيئات لديك إذن رسمي لاختبارها.
+  </div>
+
+  <section class="card">
+    <h2>الكورسات</h2>
+    <div class="lesson">
+      <b>1. مقدمة في الأمن السيبراني</b>
+      <p class="muted">مفاهيم أساسية + بيانات تمرين + اختبار قصير</p>
+    </div>
+    <div class="lesson">
+      <b>2. أساسيات Linux وKali</b>
+      <p class="muted">أوامر أساسية + مختبر Termux/NetHunter</p>
+    </div>
+    <div class="lesson">
+      <b>3. الشبكات</b>
+      <p class="muted">TCP/IP وDNS وHTTP داخل مختبر محلي</p>
+    </div>
+    <div class="lesson">
+      <b>4. أمن الويب</b>
+      <p class="muted">OWASP Top 10 باستخدام مواقع تدريبية فقط</p>
+    </div>
+    <div class="lesson">
+      <b>5. أمن أندرويد</b>
+      <p class="muted">تحليل تطبيقات على محاكي بشكل آمن</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>دليل الأدوات</h2>
+    <input id="search" placeholder="ابحث عن أداة..." />
+    <div id="tools" class="grid"></div>
+  </section>
+
+  <section class="card">
+    <h2>المختبرات</h2>
+    <p class="muted">PortSwigger Academy، OWASP Juice Shop، DVWA، Metasploitable VM</p>
+  </section>
+</main>
+
+<div class="footer">『OMEN』亗 — Educational Cybersecurity Platform</div>
+
+<script>
+const tools = [
+  {name:"Nmap", cat:"جمع المعلومات", desc:"اكتشاف الأجهزة والمنافذ داخل شبكة مصرّح بها."},
+  {name:"Wireshark", cat:"الشبكات", desc:"تحليل حركة الشبكة داخل مختبر محلي."},
+  {name:"Burp Suite Community", cat:"الويب", desc:"فهم طلبات الويب داخل مواقع تدريبية."},
+  {name:"OWASP ZAP", cat:"الويب", desc:"فحص تطبيقات ويب تدريبية."},
+  {name:"Nikto", cat:"الويب", desc:"فحص سريع لأخطاء إعداد مواقع تدريبية."},
+  {name:"Gobuster", cat:"الويب", desc:"اكتشاف المسارات داخل بيئة مصرّح بها."},
+  {name:"Nessus Essentials", cat:"الثغرات", desc:"فحص الثغرات في مختبر محلي."},
+  {name:"OpenVAS", cat:"الثغرات", desc:"إدارة فحص الثغرات."},
+  {name:"John the Ripper", cat:"كلمات المرور", desc:"فهم كلمات المرور داخل بيئة قانونية فقط."},
+  {name:"Hashcat", cat:"كلمات المرور", desc:"تحليل الهاشات داخل مختبرات مصرّح بها."},
+  {name:"Hydra", cat:"المختبرات", desc:"تستخدم فقط داخل مختبرات معزولة وقانونية."},
+  {name:"Aircrack-ng", cat:"الشبكات", desc:"تعلم أمن Wi-Fi داخل شبكة تملكها."},
+  {name:"JADX", cat:"أندرويد", desc:"تحليل ملفات APK بشكل ثابت."},
+  {name:"APKTool", cat:"أندرويد", desc:"فهم بنية تطبيقات أندرويد."},
+  {name:"MobSF", cat:"أندرويد", desc:"تحليل ثابت وديناميكي للتطبيقات."},
+  {name:"Frida", cat:"أندرويد", desc:"تعلم الدفاع وتحليل التطبيقات على محاكي."},
+  {name:"Metasploit", cat:"مختبرات متقدمة", desc:"يستخدم فقط مع أجهزة افتراضية مثل Metasploitable."},
+  {name:"Autopsy", cat:"الطب الشرعي", desc:"تحليل الأدلة الرقمية."},
+  {name:"Volatility", cat:"الطب الشرعي", desc:"تحليل ذاكرة الأنظمة."},
+  {name:"Dradis", cat:"التقارير", desc:"إعداد تقارير اختبار الاختراق."}
+];
+
+function render(list) {
+  const box = document.getElementById("tools");
+  box.innerHTML = "";
+  list.forEach(t => {
+    const div = document.createElement("div");
+    div.className = "tool";
+    div.innerHTML = `
+      <h3>${t.name}</h3>
+      <span class="tag">${t.cat}</span>
+      <span class="tag">تعليمي</span>
+      <p class="muted">${t.desc}</p>
+      <p class="muted"><b>الاستخدام:</b> مختبرات مصرّح بها فقط</p>
+    `;
+    box.appendChild(div);
+  });
+}
+
+render(tools);
+
+document.getElementById("search").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase();
+  render(tools.filter(t => t.name.toLowerCase().includes(q) || t.cat.includes(q)));
+});
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js");
+}
+
+let deferredPrompt;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById("installBtn").style.display = "inline-block";
+});
+
+document.getElementById("installBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById("installBtn").style.display = "none";
+});
+</script>
+</body>
+</html>
